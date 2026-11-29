@@ -549,14 +549,20 @@ body.bz-inp-chat-hide .new-chat-window { display: none !important; }
 body .baddonz-window .bz-ot-sq.drag { cursor: var(--bz-c4) !important; }
 
 .bz-th-svg { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
-body.bz-th-button .button:where(:not(.green, .blue, .violet, .purple, .orange, .transparent, .blink-violet, .pressed, .black)) { background-image: linear-gradient(to top, var(--bz-th-button-d), var(--bz-th-button)); }
-body.bz-th-button .button:where(:not(.green, .blue, .violet, .purple, .orange, .transparent, .blink-violet, .pressed, .black, .active))::before { box-shadow: inset 0 0 1px 1px var(--bz-th-button-g); }
+body.bz-th-button .button.button:where(:not(.transparent, .pressed, .black)) { background-image: linear-gradient(to top, var(--bz-th-button-d), var(--bz-th-button)); }
+body.bz-th-button .button.button:where(:not(.transparent, .pressed, .black, .active))::before { box-shadow: inset 0 0 1px 1px var(--bz-th-button-g); }
+body.bz-th-button .button.button.active:where(:not(.transparent, .pressed, .black))::before { box-shadow: inset 0 0 1px 1px var(--bz-th-button-d); }
 body.bz-th-widget .widget-button:where(.green) { background-image: linear-gradient(to top, var(--bz-th-widget-d), var(--bz-th-widget)); }
 body.bz-th-widget .widget-button:where(.green:not(.active))::before { box-shadow: inset 0 0 1px 1px var(--bz-th-widget-g); }
 body.bz-th-widget .widget-button.green.active::before { box-shadow: inset 0 0 1px 1px var(--bz-th-widget-d); }
-body.bz-th-exp .bottom-panel-of-bottom-positioner .exp-progress .progress:not(.noexp) .inner { background: linear-gradient(180deg, #0f0f0f 0%, var(--bz-th-exp) 25%, var(--bz-th-exp) 60%, #0f0f0f 100%); }
-body.bz-th-bars .interface-layer .positioner :is(.bg, .bg-additional-widget-left, .bg-additional-widget-right, .bottom-panel-graphic, .exp-progress .overlay), body.bz-th-bars .interface-layer .positioner .hud-container::before { filter: url(#bz-th-bars); }
-body.bz-th-bars .interface-layer .positioner .hud-container { isolation: isolate; }
-body.bz-th-bars .interface-layer .positioner .hud-container::before { content: ''; position: absolute; inset: 0; z-index: -1; background: inherit; pointer-events: none; }
+body.bz-th-win .c-window.border-window:not(.transparent) { border-image-source: none; isolation: isolate; }
+body.bz-th-win .c-window.border-window:not(.transparent)::before { content: ''; position: absolute; inset: -32px -20px; z-index: -1; border-style: solid; border-width: 32px 20px; border-image: var(--bz-th-frame) 32 20 fill; filter: url(#bz-th-win); pointer-events: none; }
+body.bz-th-bars .interface-layer .positioner:is(.top, .under-top, .bottom) .bg { filter: url(#bz-th-bars); }
+body.bz-th-chat .interface-layer .main-column.left-column, body.bz-th-eq .interface-layer .main-column.right-column { isolation: isolate; }
+body.bz-th-chat .interface-layer .main-column.left-column::before, body.bz-th-eq .interface-layer .main-column.right-column::before { content: ''; position: absolute; inset: 0; z-index: -1; background: inherit; pointer-events: none; }
+body.bz-th-chat .interface-layer .main-column.left-column::before { filter: url(#bz-th-chat); }
+body.bz-th-eq .interface-layer .main-column.right-column::before, body.bz-th-eq .interface-layer .main-column.right-column .border { filter: url(#bz-th-eq); }
+body.bz-th-frame .interface-layer .equipment-wrapper :is(.equipment-wrapper-outline, .eq-cl) { filter: url(#bz-th-frame); }
 body.bz-th-hp .bottom-panel-of-bottom-positioner .hp-indicator .blood { filter: url(#bz-th-hp); }
-body.bz-th-eq .interface-layer .equipment-wrapper :is(.equipment-wrapper-outline, .eq-cl) { filter: url(#bz-th-eq); }
+body.bz-th-hpText .bottom-panel-of-bottom-positioner .hp-indicator .hpp { color: var(--bz-th-hpText); text-shadow: 0 0 2px #000, 0 0 1px #000; }
+body.bz-th-exp .bottom-panel-of-bottom-positioner .exp-progress .progress:not(.noexp) .inner { background: linear-gradient(180deg, #0f0f0f 0%, var(--bz-th-exp) 25%, var(--bz-th-exp) 60%, #0f0f0f 100%); }
