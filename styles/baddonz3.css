@@ -1,4 +1,4 @@
-:root { --bz-c1: url("https://gordion.margonem.pl/img/gui/cursor/1n.png") 4 0, auto; --bz-c4: url("https://gordion.margonem.pl/img/gui/cursor/4n.png") 4 0, move; --bz-c5: url("https://gordion.margonem.pl/img/gui/cursor/5n.png") 4 0, pointer; --bz-green: var(--bz-accent, #96f096); --bz-red: #f09696; --bz-red-bg: linear-gradient(90deg, #f096961f 50%, #46464600); --bz-line: #6e6e6e; --bz-sprite: url("https://gordion.margonem.pl/img/gui/buttony.png"); --bz-inset: inset 0 0 6px 1px #000000bf; --bz-active-bg: linear-gradient(90deg, color-mix(in srgb, var(--bz-green) 12%, transparent) 50%, #46464600); --bz-active-shadow: inset 0 0 6px 1px #000000bf, inset 0 0 0 0 color-mix(in srgb, var(--bz-green) 50%, transparent); --bz-dock-z: 12; }
+:root { --bz-c1: url("https://gordion.margonem.pl/img/gui/cursor/1n.png") 4 0, auto; --bz-c4: url("https://gordion.margonem.pl/img/gui/cursor/4n.png") 4 0, move; --bz-c5: url("https://gordion.margonem.pl/img/gui/cursor/5n.png") 4 0, pointer; --bz-green: var(--bz-accent, #96f096); --bz-red: #f09696; --bz-red-bg: linear-gradient(90deg, #f096961f 50%, #46464600); --bz-line: #6e6e6e; --bz-sprite: url("https://gordion.margonem.pl/img/gui/buttony.png"); --bz-inset: inset 0 0 6px 1px #000000bf; --bz-active-bg: linear-gradient(90deg, color-mix(in srgb, var(--bz-green) 12%, transparent) 50%, #46464600); --bz-active-shadow: inset 0 0 6px 1px #000000bf, inset 0 0 0 0 color-mix(in srgb, var(--bz-green) 50%, transparent); }
 
 .baddonz-window, .baddonz-window *, .baddonz-dock, .baddonz-dock * { cursor: var(--bz-c1) !important; }
 body .baddonz-window :is(.baddonz-input, .baddonz-textarea):not(.baddonz-keybind) { cursor: text !important; }
@@ -129,8 +129,7 @@ body .baddonz-window .baddonz-sb-bar, body .baddonz-window .baddonz-sb-bar * { c
 .baddonz-list-row input:not([readonly]) { background: #ffffff14; }
 .baddonz-list-row .baddonz-close-button { position: absolute; top: 2px; right: 2px; }
 
-/* z-index docka = z-index okien Baddonza (11-12), dzięki temu tipy gry są nad dockiem */
-.baddonz-dock { --bz-ease: cubic-bezier(.33, 1, .68, 1); --bz-pop: cubic-bezier(.34, 1.45, .64, 1); --tx: 0px; --ty: 0px; --rc: 0deg; position: absolute; z-index: var(--bz-dock-z, 12); display: flex; box-sizing: border-box; padding: 1px; background: #0009; border: 1px solid #777; border-radius: 8px; box-shadow: 0 0 0 1px #0c0d0d, 1px 1px 3px 1px #0c0d0d66; pointer-events: auto; }
+.baddonz-dock { --bz-ease: cubic-bezier(.33, 1, .68, 1); --bz-pop: cubic-bezier(.34, 1.45, .64, 1); --tx: 0px; --ty: 0px; --rc: 0deg; position: absolute; z-index: 10; display: flex; box-sizing: border-box; padding: 1px; background: #0009; border: 1px solid #777; border-radius: 8px; box-shadow: 0 0 0 1px #0c0d0d, 1px 1px 3px 1px #0c0d0d66; pointer-events: auto; }
 .baddonz-dock[data-p^="top"] { top: 12px; }
 .baddonz-dock[data-p^="bottom"] { bottom: 12px; }
 .baddonz-dock[data-p$="left"] { left: 12px; }
@@ -159,7 +158,7 @@ body .baddonz-window .baddonz-sb-bar, body .baddonz-window .baddonz-sb-bar * { c
 .baddonz-dock-item.active, .baddonz-dock-item.bz-dock-on { color: var(--bz-green); }
 .baddonz-dock-item.bz-dock-off { color: var(--bz-red); }
 .baddonz-dock-item.bz-dock-off.active { background: var(--bz-red-bg); border-color: var(--bz-red); box-shadow: inset 0 0 6px 1px #000000bf; }
-.baddonz-dock.bz-out[data-p] { position: fixed; top: auto; right: auto; bottom: auto; left: auto; z-index: var(--bz-dock-z, 12); }
+.baddonz-dock.bz-out[data-p] { position: fixed; top: auto; right: auto; bottom: auto; left: auto; z-index: 10; }
 .baddonz-dock.bz-out[data-o="v"][data-p="top-left"] { right: calc(100% - var(--gl) + 6px); top: var(--gt); }
 .baddonz-dock.bz-out[data-o="v"][data-p="top-right"] { left: calc(var(--gr) + 6px); top: var(--gt); }
 .baddonz-dock.bz-out[data-o="v"][data-p="bottom-left"] { right: calc(100% - var(--gl) + 6px); bottom: calc(100% - var(--gb)); }
@@ -168,7 +167,7 @@ body .baddonz-window .baddonz-sb-bar, body .baddonz-window .baddonz-sb-bar * { c
 .baddonz-dock.bz-out[data-o="h"][data-p="top-right"] { right: calc(100% - var(--gr)); bottom: calc(100% - var(--gt) + 6px); }
 .baddonz-dock.bz-out[data-o="h"][data-p="bottom-left"] { left: var(--gl); top: calc(var(--gb) + 6px); }
 .baddonz-dock.bz-out[data-o="h"][data-p="bottom-right"] { right: calc(100% - var(--gr)); top: calc(var(--gb) + 6px); }
-.baddonz-dock.bz-in[data-p] { position: fixed; top: auto; right: auto; bottom: auto; left: auto; z-index: var(--bz-dock-z, 12); }
+.baddonz-dock.bz-in[data-p] { position: fixed; top: auto; right: auto; bottom: auto; left: auto; z-index: 10; }
 .baddonz-dock.bz-in[data-p="top-left"] { left: calc(var(--gl) + 12px); top: calc(var(--gt) + 12px); }
 .baddonz-dock.bz-in[data-p="top-right"] { right: calc(100% - var(--gr) + 12px); top: calc(var(--gt) + 12px); }
 .baddonz-dock.bz-in[data-p="bottom-left"] { left: calc(var(--gl) + 12px); bottom: calc(100% - var(--gb) + 12px); }
@@ -562,33 +561,3 @@ body.bz-th-frame .interface-layer .equipment-wrapper :is(.equipment-wrapper-outl
 body.bz-th-hp .bottom-panel-of-bottom-positioner .hp-indicator .blood { filter: url(#bz-th-hp); }
 body.bz-th-hpText .bottom-panel-of-bottom-positioner .hp-indicator .hpp { color: var(--bz-th-hpText); text-shadow: 0 0 2px #000, 0 0 1px #000; }
 body.bz-th-exp .bottom-panel-of-bottom-positioner .exp-progress .progress:not(.noexp) .inner { background: linear-gradient(180deg, #0f0f0f 0%, var(--bz-th-exp) 25%, var(--bz-th-exp) 60%, #0f0f0f 100%); }
-
-/* ===== Change Character ===== */
-.bz-cc-bar { --bz-cc-visible: 28px; display: flex; justify-content: space-between; }
-.bz-cc-bar.bz-cc-hud { position: absolute; top: 27px; left: calc(100% + 4px); }
-.hud-container:has(> .bm-register > *) > .bz-cc-bar.bz-cc-hud { left: calc(100% + 60px); }
-.bz-cc-bar.bz-cc-out { position: fixed; z-index: var(--bz-dock-z, 12); }
-
-/* 5px na uniesienie awatara + 14px na znaczniki nad postacią */
-.bz-cc-list { display: flex; align-items: flex-start; height: calc(var(--bz-cc-visible) + 19px); padding-top: 19px; margin-top: -19px; overflow: hidden; scroll-behavior: smooth; }
-.bz-cc-avatar { position: relative; flex: 0 0 32px; width: 32px; height: 48px; transition: transform .1s; }
-.bz-cc-avatar:not(.disabled):hover { transform: translateY(-5px); }
-.bz-cc-avatar .img-avatar-correct { width: 32px !important; height: 48px !important; background-size: 400% auto !important; }
-
-/* zastępstwo: za separatorem, lekko przygaszone, z przerywaną obwódką w kolorze akcentu */
-.bz-cc-sep { flex: 0 0 1px; align-self: stretch; margin: 6px 3px 0; background: var(--bz-line, #6e6e6e); }
-.bz-cc-avatar.bz-cc-zs { opacity: .8; outline: 1px dashed var(--bz-green, #96f096); outline-offset: -1px; border-radius: 3px; }
-.bz-cc-avatar.bz-cc-zs:hover { opacity: 1; }
-
-/* znaczniki nad postacią (jak w Activity Info) */
-.bz-cc-badges { position: absolute; left: 0; right: 0; bottom: calc(100% + 1px); display: flex; justify-content: center; gap: 2px; pointer-events: none; }
-.bz-cc-badges.bz-cc-old { opacity: .55; }
-.bz-cc-b { box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 0 0 1px #000; }
-.bz-cc-b.bz-cc-col, .bz-cc-b.bz-cc-e3 { min-width: 11px; height: 11px; padding: 0 2px; border-radius: 6px; font: 700 9px/11px Arial, sans-serif; }
-.bz-cc-b.bz-cc-col { background: #d62828; }
-.bz-cc-b.bz-cc-e3 { background: #e8891c; }
-.bz-cc-b.bz-cc-cal { width: 11px; height: 11px; border-radius: 3px; font-size: 7px; background: #3b82d6; }
-
-.bz-cc-worlds { display: flex; justify-content: center; align-items: center; width: 16px; height: var(--bz-cc-visible); font-size: 18px; font-weight: bold; color: #e6d6bf; cursor: pointer; }
-.bz-cc-worlds:hover { filter: drop-shadow(0 0 1px #fff); }
-.bz-cc-logout { color: #ff4141; font-weight: bold; }
