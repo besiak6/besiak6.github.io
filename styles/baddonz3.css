@@ -554,11 +554,10 @@ body.bz-th-button .button.button.active:where(:not(.transparent, .pressed, .blac
 body.bz-th-widget .widget-button:where(.green) { background-image: linear-gradient(to top, var(--bz-th-widget-d), var(--bz-th-widget)); }
 body.bz-th-widget .widget-button:where(.green:not(.active))::before { box-shadow: inset 0 0 1px 1px var(--bz-th-widget-g); }
 body.bz-th-widget .widget-button.green.active::before { box-shadow: inset 0 0 1px 1px var(--bz-th-widget-d); }
-body.bz-th-bars .interface-layer .positioner:is(.top, .bottom) .bg { position: relative; }
-body.bz-th-bars .interface-layer .positioner:is(.top, .bottom) .bg::before { content: ''; position: absolute; inset: 0; background: inherit; filter: url(#bz-th-bars); pointer-events: none; -webkit-mask-image: linear-gradient(#0000 var(--bz-th-bar-edge, 4px), #000 var(--bz-th-bar-edge, 4px), #000 calc(100% - var(--bz-th-bar-edge, 4px)), #0000 calc(100% - var(--bz-th-bar-edge, 4px))); mask-image: linear-gradient(#0000 var(--bz-th-bar-edge, 4px), #000 var(--bz-th-bar-edge, 4px), #000 calc(100% - var(--bz-th-bar-edge, 4px)), #0000 calc(100% - var(--bz-th-bar-edge, 4px))); }
+body.bz-th-bars .interface-layer .positioner:is(.top, .bottom) .bg { filter: hue-rotate(var(--bz-th-bars-hue, 0deg)) saturate(var(--bz-th-bars-sat, 1)); }
 body.bz-th-eq .interface-layer .main-column.right-column { isolation: isolate; }
 body.bz-th-eq .interface-layer .main-column.right-column::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bz-th-eq); mix-blend-mode: color; opacity: .8; pointer-events: none; }
-body.bz-th-eq .interface-layer .main-column.right-column::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(0 0 0 / var(--bz-th-eq-dark, 0)), rgb(0 0 0 / var(--bz-th-eq-dark, 0))), linear-gradient(rgb(255 255 255 / var(--bz-th-eq-light, 0)), rgb(255 255 255 / var(--bz-th-eq-light, 0))); pointer-events: none; }
+body.bz-th-eq .interface-layer .main-column.right-column::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / var(--bz-th-eq-dark, 0)); pointer-events: none; }
 body.bz-th-frame .interface-layer .equipment-wrapper :is(.equipment-wrapper-outline, .eq-cl) { filter: url(#bz-th-frame); }
 body.bz-th-hp .bottom-panel-of-bottom-positioner .hp-indicator .blood { filter: url(#bz-th-hp); }
 body.bz-th-hpText .bottom-panel-of-bottom-positioner .hp-indicator .hpp { color: var(--bz-th-hpText); text-shadow: 0 0 2px #000, 0 0 1px #000; }
