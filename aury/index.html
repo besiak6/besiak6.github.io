@@ -81,16 +81,6 @@
   figcaption { padding-top: 6px; }
   figcaption b { display: block; font-size: 13px; font-weight: 700; }
   figcaption small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
-  figure { cursor: pointer; transition: border-color .2s; }
-  figure:hover, figure.on { border-color: var(--accent-2); }
-  #preview { position: sticky; top: 0; z-index: 5; margin: 0 -24px 16px; padding: 0 24px; height: 190px; display: flex; align-items: center; justify-content: center;
-    background: rgba(7,9,15,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-  #pwrap { position: relative; width: 230px; height: 74px; }
-  #pcv { position: absolute; pointer-events: none; image-rendering: pixelated; }
-  #ptip { position: absolute; inset: 0; padding: 10px 12px; background: rgba(12,16,26,.96); border: 1px solid var(--border); text-align: left; font-size: 13px; line-height: 1.5; }
-  #ptip b { display: block; font-size: 14px; }
-  #ptip span { color: var(--muted); font-size: 12px; }
-  #phint { position: absolute; left: 24px; top: 14px; font-size: 12px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -109,10 +99,6 @@
     <button id="reset">Domyślny strój</button>
   </div>
   <p id="status">Wczytywanie aur…</p>
-  <div id="preview">
-    <span id="phint">Dymek postaci: najedź lub kliknij aurę</span>
-    <div id="pwrap"><canvas id="pcv"></canvas><div id="ptip"><b>Nick postaci</b><span>Poziom 300 • Wojownik</span></div></div>
-  </div>
   <div id="grid"></div>
 </main>
 <footer>
@@ -131,36 +117,6 @@ const status = document.getElementById('status');
 const say = t => status.textContent = t;
 const lib = window.BaddonzAura && window.BaddonzAura.lib;
 let hero, cards = [];
-const pcv = document.getElementById('pcv');
-const pwrap = document.getElementById('pwrap');
-let prev = null, prevFig = null;
-
-function pick(key, fig) {
-  if (prevFig) prevFig.classList.remove('on');
-  prevFig = fig;
-  fig.classList.add('on');
-  prev = { aura: new lib.Aura(key, { body: true }), shape: null };
-}
-
-function paintPreview(dt) {
-  if (!prev) return;
-  const F = lib.TIP_FRAME, M = lib.TIP_MARGIN;
-  const tw = pwrap.offsetWidth, th = pwrap.offsetHeight;
-  const width = tw + F * 2, height = th + F * 2;
-  if (!prev.shape || prev.w !== width) { prev.shape = lib.buildBoxShape(width, height); prev.w = width; }
-  const place = { shape: prev.shape, x: M, y: M, viewX: 0, viewY: 0, ground: false, feetX: M + width / 2, feetY: M + height, tip: { x: M + F, y: M + F, w: tw, h: th } };
-  prev.aura.update(dt, place);
-  const w = width + M * 2, h = height + M * 2;
-  if (pcv.width !== w || pcv.height !== h) { pcv.width = w; pcv.height = h; pcv.style.width = w + 'px'; pcv.style.height = h + 'px'; }
-  pcv.style.left = -F - M + 'px';
-  pcv.style.top = -F - M + 'px';
-  const c = pcv.getContext('2d');
-  c.clearRect(0, 0, w, h);
-  prev.aura.drawBack(c, place);
-  c.clearRect(M, M, width, height);
-  prev.aura.drawTipDecor(c, place);
-}
-
 function useOutfit(src) {
   const image = new Image();
   image.onload = () => {
@@ -194,7 +150,6 @@ function loop(now) {
   const dt = Math.min(.25, (now - last) / 1000);
   last = now;
   if (hero) cards.forEach(c => c.seen && c.aura && paint(c, dt));
-  paintPreview(dt);
 }
 
 document.getElementById('file').onchange = e => {
@@ -224,12 +179,10 @@ if (lib) {
     fig.append(cv, cap);
     document.getElementById('grid').append(fig);
     const card = fig.card = { key, cv, seen: false };
-    fig.onmouseenter = fig.onclick = () => pick(key, fig);
     io.observe(fig);
     return card;
   });
   useOutfit(DEFAULT_OUTFIT);
-  pick(cards[cards.length - 1].key, document.getElementById('grid').lastChild);
   requestAnimationFrame(loop);
 } else {
   say('Nie udało się pobrać aur. Odśwież stronę.');
