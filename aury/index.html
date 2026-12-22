@@ -78,7 +78,11 @@
   #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   figure { background: rgba(15,20,32,.8); border: 1px solid var(--border); padding: 8px; }
   canvas { display: block; width: 100%; height: 180px; object-fit: contain; image-rendering: pixelated; }
-  figcaption { font-size: 12.5px; font-weight: 600; padding-top: 6px; }
+  figcaption { padding-top: 6px; }
+  figcaption b { display: block; font-size: 13px; font-weight: 700; }
+  figcaption small { display: block; margin: 2px 0 8px; font-size: 12px; color: var(--muted); }
+  figcaption button { font: 600 11.5px "Montserrat", sans-serif; color: var(--accent-2); background: rgba(59,130,246,.1); border: 1px solid rgba(59,130,246,.35); padding: 6px 10px; cursor: pointer; transition: background .2s, color .2s; }
+  figcaption button:hover, figcaption button:focus-visible { background: rgba(59,130,246,.22); color: #fff; }
 </style>
 </head>
 <body>
@@ -167,7 +171,19 @@ if (lib) {
     const fig = document.createElement('figure');
     const cv = document.createElement('canvas');
     const cap = document.createElement('figcaption');
-    cap.textContent = def.name;
+    const title = document.createElement('b');
+    const id = document.createElement('small');
+    const copy = document.createElement('button');
+    title.textContent = def.name;
+    id.textContent = 'ID aury: ' + def.num;
+    copy.textContent = 'Kopiuj wpis';
+    copy.onclick = async () => {
+      const entry = "{ idkonta: 0, idaury: " + def.num + ", aura: true, auras: true, tip: true, kolor: '', kolorNick: '' },";
+      try { await navigator.clipboard.writeText(entry); copy.textContent = 'Skopiowano ✓'; }
+      catch (_) { copy.textContent = 'Nie udało się'; }
+      setTimeout(() => copy.textContent = 'Kopiuj wpis', 1800);
+    };
+    cap.append(title, id, copy);
     fig.append(cv, cap);
     document.getElementById('grid').append(fig);
     const card = fig.card = { key, cv, seen: false };
